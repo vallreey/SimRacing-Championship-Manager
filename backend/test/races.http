@@ -5,6 +5,10 @@
 GET {{baseUrl}}/races
 
 ###
+# @name raceStats
+GET {{baseUrl}}/races/stats
+
+###
 # @name createRace
 POST {{baseUrl}}/races
 Content-Type: application/json
@@ -38,9 +42,9 @@ POST {{baseUrl}}/races
 Content-Type: application/json
 
 {
-  "name": "Round 2 - Monza Sprint",
-  "trackId": "trk-1",
-  "date": "2026-12-06",
+  "name": "Round 4 - Sentul Night",
+  "trackId": "trk-4",
+  "date": "2026-12-05",
   "time": "19:00",
   "plannedDuration": 60
 }
@@ -60,7 +64,7 @@ Content-Type: application/json
 
 ###
 # @name missingRace
-GET {{baseUrl}}/races/race-not-found
+GET {{baseUrl}}/races/00000000-0000-4000-8000-000000000001
 
 ###
 # @name deleteCreatedRace

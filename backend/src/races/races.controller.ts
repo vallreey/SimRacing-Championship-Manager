@@ -17,6 +17,11 @@ export class RacesController {
     return this.racesService.findAll();
   }
 
+  @Get('stats')
+  getStats() {
+    return this.racesService.getStats();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.racesService.findOne(id);

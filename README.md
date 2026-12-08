@@ -1,64 +1,53 @@
 # SimRacing Championship Manager
 
-Aplikasi web untuk mengelola kejuaraan sim racing, termasuk driver, mobil, sirkuit, jadwal race, peserta, dan hasil. Frontend dibuat dengan React + Vite, sedangkan backend NestJS menyediakan REST API CRUD untuk jadwal race.
+Aplikasi web untuk mengelola kejuaraan sim racing, seperti driver, mobil, sirkuit, jadwal race, dan hasil.
+
+## Deskripsi pengerjaan
+
+Pada Tugas 10, saya menyiapkan database PostgreSQL lokal dan menghubungkan REST API NestJS ke PostgreSQL menggunakan Prisma. Saya membuat model `Race` dan migrasi awal, mengganti penyimpanan array pada service dengan Prisma Client untuk operasi CRUD tanpa mengubah endpoint CRUD yang sudah ada, lalu menguji bahwa data tetap tersimpan setelah server dimulai ulang. Saya juga menambahkan endpoint statistik `GET /api/races/stats`.
+
+**Teknologi:** React, NestJS, PostgreSQL, Prisma.
 
 ## Menjalankan aplikasi
 
-Persyaratan: Node.js dan npm.
+Atur `DATABASE_URL` di `backend/.env`, lalu jalankan migrasi dan backend dari folder `backend`:
 
 ```powershell
 npm install
-Set-Location backend
-npm install
+npx prisma migrate dev
 npm run start:dev
 ```
 
-Jalankan frontend di terminal kedua dari folder utama:
+Jalankan frontend di terminal lain dari folder utama:
 
 ```powershell
+npm install
 npm run dev
 ```
 
-Backend berjalan di `http://localhost:3000/api`; frontend menampilkan data race dari backend. Data disimpan sementara di memori dan kembali ke data awal saat server dimulai ulang.
+## Screenshot tahapan
 
-## Tahapan dan screenshot
-
-Screenshot instalasi, resource, dan backend berjalan:
-
-1. **Instalasi** — versi Node.js, npm, Nest CLI, dan dependency backend: ![Tahap instalasi](docs/screenshots/01-installasi.png).
-2. **Resource Race** — struktur entity, DTO, controller, dan service: ![Resource Race](docs/screenshots/02-resource-races.png).
-3. **Backend berjalan** — server NestJS aktif: ![Backend berjalan](docs/screenshots/03-backend-berjalan.png).
-
-Request backend diuji pakai REST Client di `backend/test/races.http`.
-
-### 1. Menampilkan daftar race (GET)
-
-Backend mengembalikan seluruh jadwal race dan frontend menampilkan daftar yang sama.
-
-| Backend | Frontend |
+| Tahap | Bukti |
 | --- | --- |
-| ![GET semua race di backend](docs/screenshots/get-all-backend.png) | ![Daftar race di frontend](docs/screenshots/get-all-front-end.png) |
+| 1. Menyiapkan PostgreSQL dan database | <img src="docs/screenshots/tahap%201.png" width="560" alt="Tahap 1: PostgreSQL dan database lokal"> |
+| 2. Merancang model Prisma | <img src="docs/screenshots/tahap%202.png" width="560" alt="Tahap 2: model Prisma"> |
+| 3. Menjalankan migrasi awal | <img src="docs/screenshots/tahap%203.png" width="560" alt="Tahap 3: migrasi Prisma"> |
+| 4. Menghubungkan service ke Prisma | <img src="docs/screenshots/tahap%204.png" width="560" alt="Tahap 4: backend berjalan dengan Prisma"> |
+| 5. Menguji CRUD dan persistensi | <img src="docs/screenshots/tahap%205%20findCreatedRace.png" width="560" alt="Tahap 5: membaca kembali race setelah server dimulai ulang"> |
+| 6. Menambahkan endpoint statistik | <img src="docs/screenshots/tahap%206.png" width="560" alt="Tahap 6: endpoint statistik race"> |
 
-### 2. Menambahkan race (POST)
+<details>
+<summary>Bukti tambahan operasi CRUD tahap 5</summary>
 
-Backend membuat jadwal baru: race/jadwal yang tadi di post akan muncul di daftar frontend. 
+![Create race](docs/screenshots/tahap%205%20create.png)
 
-| Backend | Frontend |
+![Update race](docs/screenshots/tahap%205%20update.png)
+
+![Delete race](docs/screenshots/tahap%205%20delete%20%282%29.png)
+</details>
+
+## Tampilan aplikasi
+
+| Desktop | Mobile |
 | --- | --- |
-| ![POST race di backend](docs/screenshots/add-back-end.png) | ![Race baru di frontend](docs/screenshots/add-front-end.png) |
-
-### 3. Mengubah race (PATCH)
-
-Backend menyimpan perubahan race dan frontend menampilkan data yang sudah diperbarui.
-
-| Backend | Frontend |
-| --- | --- |
-| ![PATCH race di backend](docs/screenshots/update-back-end.png) | ![Race yang diperbarui di frontend](docs/screenshots/update-front-end.png) |
-
-### 4. Menghapus race (DELETE)
-
-Backend menghapus race dan frontend memperbarui daftar tanpa race tersebut.
-
-| Backend | Frontend |
-| --- | --- |
-| ![DELETE race di backend](docs/screenshots/delete-back-end.png) | ![Daftar frontend setelah race dihapus](docs/screenshots/delete-front-end.png) |
+| <img src="docs/screenshots/get-all-front-end.png" width="720" alt="Tampilan jadwal race pada desktop"> | <img src="docs/screenshots/tampilan-mobile.png" width="300" alt="Tampilan jadwal race pada mobile"> |

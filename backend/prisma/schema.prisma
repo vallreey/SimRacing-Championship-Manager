@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Race {
+  id              String    @id @default(uuid()) @db.Uuid
+  name            String
+  trackId         String
+  date            DateTime  @db.Date
+  time            String
+  plannedDuration Int
+  status          String    @default("Scheduled")
+  startTime       DateTime?
+  endTime         DateTime?
+  actualDuration  String?
+
+  @@map("races")
+}
